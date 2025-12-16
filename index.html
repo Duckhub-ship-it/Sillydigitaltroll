@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Check</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #f9fafb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+  h1 {
+    color: #ef4444;
+  }
+</style>
+</head>
+<body>
+
+<div id="content"></div>
+
+<script>
+const KEY = "hasPassed";
+
+if (!localStorage.getItem(KEY)) {
+  // First visit
+  localStorage.setItem(KEY, "true");
+
+  // Redirect
+  window.location.href =
+    "https://yennerrodriguez-jpg.github.io/Mysillydoodlelikeprank/";
+
+} else {
+  // Already visited
+  document.getElementById("content").innerHTML = `
+    <h1>You shal not pass</h1>
+    <p>This page can only be visited once.</p>
+  `;
+
+  alert("You shal not pass");
+}
+</script>
+
+</body>
+</html>
